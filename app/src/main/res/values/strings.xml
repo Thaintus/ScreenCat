@@ -1,0 +1,27 @@
+<resources>
+    <string name="cast_instructions">手机与电视连接同一网络，在视频播放页点「投屏」，选择上方设备</string>
+    <string name="cast_ready">可被发现　 ·　 IP %1$s</string>
+    <string name="cast_waiting">暂不可发现，请检查网络连接</string>
+    <string name="cast_keys">播放时</string>
+    <string name="cast_key_ok">OK</string>
+    <string name="cast_key_seek">左右</string>
+    <string name="cast_key_menu">菜单</string>
+    <string name="cast_key_back">返回</string>
+    <string name="cast_toggle">暂停 / 继续</string>
+    <string name="cast_step">点播跳转 5 秒</string>
+    <string name="cast_info">播放信息</string>
+    <string name="cast_stop">结束投屏</string>
+    <string name="cast_title">正在投屏</string>
+    <string name="cast_playing">播放中</string>
+    <string name="cast_paused">已暂停</string>
+    <string name="cast_buffering">缓冲中</string>
+    <string name="cast_stopped">已停止</string>
+    <string name="cast_ended">播放结束</string>
+    <string name="cast_error">播放失败</string>
+    <string name="cast_live">直播　 ·　 %1$s</string>
+    <string name="cast_vod">点播　 ·　 %1$s　　 %2$s / %3$s</string>
+    <string name="cast_exit">再按一次返回退出</string>
+    <string name="cast_done">已结束投屏</string>
+    <string name="cast_forward">快进 %1$d 秒　 %2$s</string>
+    <string name="cast_rewind">快退 %1$d 秒　 %2$s</string>
+</resources>

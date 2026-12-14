@@ -1,0 +1,30 @@
+# Gradle / Android build outputs
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Machine-specific configuration
+local.properties
+*.iml
+
+# IDE
+.idea/
+
+# Signing keys stay outside the repository.
+*.keystore
+*.jks
+
+# Generated release packages and local test media.
+dist/
+
+# Host-only JVM test output; never commit class files or temporary contracts.
+qa/**/tmp*/
+*.class
+
+# Local reports and optional FFmpeg fixtures supplied for the opt-in TV test.
+qa/results/
+qa/fixtures/
+

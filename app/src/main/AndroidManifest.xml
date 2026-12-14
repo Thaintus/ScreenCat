@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="本地投屏"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".CastService"
+            android:exported="false" />
+
+        <!-- 隐形界面：开机阶段绕过「后台服务启动限制」，起完服务立刻自杀 -->
+        <activity
+            android:name=".BootActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity="com.dubbo.cast.boot"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <!-- priority 1000：BOOT_COMPLETED 是有序广播，按优先级逐个投递。这台固件上排在前面的某个
+                 系统接收器会卡住（dumpsys activity broadcasts 里 nextReceiver 一直不前进），
+                 低优先级的第三方接收器永远轮不到。当贝的过滤器也是 mPriority=1000。 -->
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.USER_PRESENT" />
+                <action android:name="android.intent.action.SCREEN_ON" />
+                <!-- 开机后网络就绪、时间同步都比「第三方包扫描」晚，两个都是普通广播，
+                     能稳定到达第三方接收器；收到就只起后台服务，不弹界面。 -->
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <!-- 这台固件把 AMS 换成了 JamdeoBOActivityManagerService，
+                     标准 BOOT_COMPLETED 只发给系统应用（mediacenter 能收到，我们收不到）。
+                     系统应用 livetv 监听的是下面这个厂商自定义动作，实测有效才是关键。 -->
+                <action android:name="android.intent.action.BOOT_COMPLETED_JAMDEO" />
+                <!-- 面板点亮（开机/从待机唤醒）也会广播，作为第二触发 -->
+                <action android:name="android.intent.action.ACTION_PANEL_ON" />
+                <!-- 当贝桌面（同为第三方 /data/app 应用）能在开机时起来，它的 BootReceiver 除了标准
+                     BOOT_COMPLETED 还注册了下面两个厂商动作。照抄这两个，第三方包就能被叫醒。 -->
+                <action android:name="com.duokan.duokanplayer.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LETV_SCREENON" />
+                <!-- 诊断：adb broadcast 这个动作即可验证接收器链路，结果看状态页 bootrx= -->
+                <action android:name="com.dubbo.cast.DIAG_PING" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
